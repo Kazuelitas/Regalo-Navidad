@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una navidad para Vivi 🎄</title>
+<style>
+:root{
+  --cream:#fff2d9; --gold:#ffd477; --red:#b9473d; --green:#174c3b;
+  --deep:#102f2a; --brown:#4b3027; --glow:rgba(255,210,110,.75);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--cream);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(255,220,150,.13) 0 2px,transparent 3px),
+    radial-gradient(circle at 80% 30%,rgba(255,255,255,.12) 0 1px,transparent 2px),
+    linear-gradient(145deg,#102d28,#1d4938 55%,#3c3028);
+  background-size:130px 130px,95px 95px,auto;
+  overflow-x:hidden;
+}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-15px;width:5px;height:5px;border-radius:50%;background:#fff8e9;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px)}}
+.wrap{position:relative;z-index:1;max-width:1050px;margin:auto;padding:34px 18px 55px}
+header{text-align:center;margin:10px auto 28px;max-width:680px}
+.eyebrow{color:#f3c979;letter-spacing:3px;text-transform:uppercase;font-size:.72rem}
+h1{font-family:Georgia,serif;font-size:clamp(2.3rem,7vw,4.6rem);line-height:1.02;margin:12px 0;color:#fff0d2;text-shadow:0 4px 20px #0006}
+header p{font-size:1.05rem;line-height:1.65;color:#f5e4c7;margin:12px auto}
+.layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,.9fr);gap:30px;align-items:center}
+.tree-area{position:relative;min-height:530px;display:flex;align-items:center;justify-content:center}
+.tree{position:relative;width:min(100%,450px);height:500px;filter:drop-shadow(0 18px 18px #071b16aa)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #236347}
+.t1{top:38px;--w:90px;--h:135px;border-bottom-color:#2b7650}
+.t2{top:115px;--w:135px;--h:175px;border-bottom-color:#226344}
+.t3{top:210px;--w:185px;--h:205px;border-bottom-color:#1b573e}
+.trunk{position:absolute;top:395px;left:50%;transform:translateX(-50%);width:54px;height:75px;background:linear-gradient(90deg,#6b3d2c,#9a6140,#563224);border-radius:5px}
+.gifts{position:absolute;top:425px;left:50%;transform:translateX(-50%);width:330px;display:flex;justify-content:center;align-items:flex-end;gap:12px;z-index:4}
+.giftbox{position:relative;border:0;cursor:pointer;width:75px;height:55px;border-radius:4px 4px 7px 7px;box-shadow:0 7px 10px #071b1666;transition:transform .2s; padding:0}
+.giftbox:hover{transform:translateY(-7px) rotate(-3deg)}
+.giftbox:before{content:"";position:absolute;left:32px;top:0;width:11px;height:100%;background:#f6d47a}
+.giftbox:after{content:"";position:absolute;left:0;top:-9px;width:100%;height:13px;border-radius:4px;background:inherit;filter:brightness(1.18)}
+.giftbox span{position:absolute;z-index:2;top:-23px;left:25px;font-size:24px}
+.giftbox.red{background:#b9473d}.giftbox.gold{background:#c28a36}.giftbox.green{background:#28694a}
+.gift-note{font-size:.82rem;color:#f3dfbd;margin-top:9px;min-height:20px}
+@media(max-width:720px){.gifts{width:290px;gap:8px}.giftbox{width:65px;height:48px}}
+.star{position:absolute;top:5px;left:50%;transform:translateX(-50%);font-size:54px;color:#ffd66e;text-shadow:0 0 10px #ffcf61,0 0 30px #ffb52c;animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{50%{transform:translateX(-50%) scale(1.18);filter:brightness(1.3)}}
+.garland{position:absolute;left:50%;transform:translateX(-50%);border:2px dashed rgba(255,220,145,.65);border-top:0;border-radius:0 0 50% 50%;pointer-events:none}
+.g1{top:110px;width:160px;height:55px}.g2{top:205px;width:245px;height:80px}.g3{top:310px;width:340px;height:80px}
+.light{
+ position:absolute;z-index:3;width:21px;height:21px;border:2px solid #fff3cf;border-radius:50%;
+ cursor:pointer;padding:0;background:var(--bulb,#ffdb75);
+ box-shadow:0 0 9px 3px var(--bulb-glow,rgba(255,210,110,.75));
+ transition:transform .2s,box-shadow .2s;animation:blink 1.7s infinite alternate;
+}
+.light:nth-of-type(even){animation-delay:.6s}
+.l1{--bulb:#e84d4d;--bulb-glow:#e84d4daa}
+.l2{--bulb:#f5d35f;--bulb-glow:#f5d35faa}
+.l3{--bulb:#5bd28b;--bulb-glow:#5bd28baa}
+.l4{--bulb:#e9f3ff;--bulb-glow:#e9f3ffbb}
+.l5{--bulb:#d76cff;--bulb-glow:#d76cffaa}
+.l6{--bulb:#ff984f;--bulb-glow:#ff984faa}
+.l7{--bulb:#55c9ed;--bulb-glow:#55c9edaa}
+.l8{--bulb:#f4d36d;--bulb-glow:#f4d36daa}
+.light:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#ffffff88}
+.light.active{background:#fff6bd!important;box-shadow:0 0 19px 8px #fff1a8!important}
+.light:hover,.light:focus{transform:scale(1.55);outline:2px solid #fff4d5;outline-offset:4px}
+@keyframes blink{from{filter:brightness(.75);box-shadow:0 0 5px 2px #ffdf83}to{filter:brightness(1.25);box-shadow:0 0 15px 5px #ffdf83}}
+.l1{top:105px;left:48%}.l2{top:150px;left:35%}.l3{top:180px;left:61%}
+.l4{top:245px;left:27%}.l5{top:265px;left:52%}.l6{top:300px;left:69%}
+.l7{top:355px;left:38%}.l8{top:370px;left:59%}
+.tip{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:.83rem;color:#e8d4b4;text-align:center;width:100%}
+.panel{
+ background:rgba(255,246,225,.10);border:1px solid rgba(255,229,183,.28);
+ border-radius:25px;padding:27px;box-shadow:0 18px 50px #071b1655;backdrop-filter:blur(8px);
+ min-height:310px;display:flex;flex-direction:column;justify-content:center
+}
+.panel .small{color:#f3c979;text-transform:uppercase;letter-spacing:2px;font-size:.7rem}
+.panel h2{font: bold 1.65rem Georgia,serif;margin:12px 0;color:#fff0d2}
+#message{font:1.15rem/1.75 Georgia,serif;color:#fff4df;min-height:110px}
+.counter{font-size:.8rem;color:#e7d4b8;margin-top:15px}
+button.action{
+ border:0;border-radius:999px;background:#f2c66e;color:#493126;font-weight:bold;
+ padding:13px 20px;font-size:.95rem;cursor:pointer;box-shadow:0 5px 0 #a56b3e;transition:.15s
+}
+button.action:hover{transform:translateY(-2px);box-shadow:0 7px 0 #a56b3e}
+button.action:active{transform:translateY(3px);box-shadow:0 2px 0 #a56b3e}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;margin:34px 0 0;color:#e8d4b4;font-size:.9rem;line-height:1.7}
+footer strong{color:#ffd477}
+.gift{display:inline-block;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(3deg)}}
+@media(max-width:720px){.layout{grid-template-columns:1fr;gap:8px}.tree-area{min-height:490px}.panel{min-height:280px}.wrap{padding-top:25px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">un regalito de navidad ✦</div>
+    <h1>Para Vivi <span class="gift">🎁</span></h1>
+    <p>No sabía muy bien que regalarte este año, asi que hice esto con mucho cariño<br>
+    toca las lucecitas del arbol, cada una tiene algo que queria decirte</p>
+  </header>
+
+  <section class="layout">
+    <div class="tree-area">
+      <div class="tree" aria-label="Arbol de navidad interactivo">
+        <div class="star">★</div>
+        <div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div>
+        <div class="garland g1"></div><div class="garland g2"></div><div class="garland g3"></div>
+        <div class="trunk"></div>
+        <div class="gifts" aria-label="Regalos sorpresa">
+          <button class="giftbox red" data-gift="0" aria-label="Abrir regalo rojo"><span>🎀</span></button>
+          <button class="giftbox gold" data-gift="1" aria-label="Abrir regalo dorado"><span>⭐</span></button>
+          <button class="giftbox green" data-gift="2" aria-label="Abrir regalo verde"><span>❄️</span></button>
+        </div>
+        <button class="light l1" aria-label="Luz 1" data-index="0"></button>
+        <button class="light l2" aria-label="Luz 2" data-index="1"></button>
+        <button class="light l3" aria-label="Luz 3" data-index="2"></button>
+        <button class="light l4" aria-label="Luz 4" data-index="3"></button>
+        <button class="light l5" aria-label="Luz 5" data-index="4"></button>
+        <button class="light l6" aria-label="Luz 6" data-index="5"></button>
+        <button class="light l7" aria-label="Luz 7" data-index="6"></button>
+        <button class="light l8" aria-label="Luz 8" data-index="7"></button>
+      </div>
+      <div class="tip">✨ toca las luces y despues abre los regalitos ✨</div>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <div class="small" id="tag">mensaje navideño #0</div>
+      <h2 id="title">Un arbolito para ti</h2>
+      <div id="message">Elige una lucecita para empezar, prometo que no muerden jaja</div>
+      <div class="counter" id="counter">0 de 8 sorpresas descubiertas</div>
+      <div class="gift-note" id="giftNote">Tambien hay algo escondido en los regalos de abajo 🎁</div>
+      <div class="actions">
+        <button class="action" id="random">Dame una sorpresa 🎲</button>
+        <button class="action" id="all">Ver mensaje final 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Hecho con cariño, un poquito de codigo y muchas ganas de verte sonreir.</div>
+    <strong>Feliz navidad, mi Vivi ❤️</strong>
+  </footer>
+</main>
+<script>
+const messages = [
+ {title:"Una coincidencia bonita", text:"No se que hice para coincidir contigo entre tantas personas, pero que suerte la mia. De todas las cosas que pudieron pasarme, conocerte ha sido de las mas bonitas."},
+ {title:"Aunque estemos lejos", text:"Que curioso que alguien que esta tan lejos pueda sentirse tan cerquita. Ojala pudiera cambiar esta pantalla por un abrazo, pero por ahora te mando uno enorme, de esos que no se acaban rapido, mi cielo."},
+ {title:"Una de mis cosas favoritas", text:"Me encanta esa manera tan tuya de hacer que hasta una conversacion sobre cualquier tonteria termine siendo uno de mis momentos favoritos del dia, cariño."},
+ {title:"Una pequeña confesion", text:"A veces sonrio mirando el celular simplemente porque apareces tu. Me haces feliz de maneras que a veces ni siquiera se como explicar."},
+ {title:"Por si se te olvida", text:"No eres especial porque seas perfecta, sino porque eres tu. Y eso para mi ya es muchisimo, mi preshiosa. Nunca quiero que lo olvides."},
+ {title:"Un deseo para ti", text:"Espero que la vida te devuelva multiplicado todo lo bonito que llevas dentro, que tengas muchos motivos para reir y que nunca te falten personas que te quieran bonito. Yo quiero seguir siendo una de ellas."},
+ {title:"Todavia nos falta", text:"Hay abrazos que todavia no hemos podido darnos y un monton de momentos que nos quedan por vivir. Me emociona pensar en todo lo que podemos construir y en las cosas bonitas que nos esperan."},
+ {title:"Mi regalo favorito", text:"Mi regalo favorito de este año no estuvo debajo del arbol, fue coincidir contigo, conocerte y descubrir que tenerte en mi vida es una de las cosas mas bonitas que me han pasado. Te amo mucho, mi cielo."}
+];
+const lights=[...document.querySelectorAll(".light")];
+const gifts=[...document.querySelectorAll(".giftbox")];
+const seen=new Set();
+const openedGifts=new Set();
+const title=document.getElementById("title"), message=document.getElementById("message");
+const tag=document.getElementById("tag"), counter=document.getElementById("counter");
+const giftNote=document.getElementById("giftNote");
+function show(i){
+ const m=messages[i]; title.textContent=m.title; message.textContent=m.text;
+ tag.textContent=`un mensajito para ti #${i+1}`;
+ seen.add(i); counter.textContent=`${seen.size} de ${messages.length} sorpresas descubiertas`;
+ lights[i].classList.add("active");
+}
+lights.forEach((light,i)=>light.addEventListener("click",()=>show(i)));
+document.getElementById("random").addEventListener("click",()=>{
+ const remaining=messages.map((_,i)=>i).filter(i=>!seen.has(i));
+ const i=(remaining.length?remaining:messages.map((_,i)=>i))[Math.floor(Math.random()*(remaining.length||messages.length))];
+ show(i);
+});
+const giftMessages = [
+ {title:"Un abrazo guardado",text:"Este regalo no se puede desenvolver de verdad, pero imagina que dentro hay un abrazo larguisimo, de esos en los que te digo sin hablar que aqui estoy, que te amo y que siempre voy a agradecer tenerte en mi vida."},
+ {title:"Gracias por apoyarme",text:"Quiero darte las gracias por apoyarme, por escucharme, por tenerme paciencia y por estar conmigo incluso cuando las cosas no son tan faciles. Tu apoyo significa muchisimo para mi, mas de lo que a veces consigo expresar."},
+ {title:"Un deseo para nuestro futuro",text:"Ojala nos esperen muchos momentos bonitos, planes que se vuelvan recuerdos, risas, viajes, abrazos y dias normales que terminen siendo especiales solo porque estamos juntos. Tengo muchas ganas de descubrir lo que viene contigo, mi preshiosa."}
+];
+gifts.forEach((gift,i)=>gift.addEventListener("click",()=>{
+ const g=giftMessages[i];
+ title.textContent=g.title; message.textContent=g.text;
+ tag.textContent=`un regalito para ti #${i+1}`;
+ openedGifts.add(i);
+ giftNote.textContent=`Has abierto ${openedGifts.size} de 3 regalitos 🎁`;
+ gift.querySelector("span").textContent="💝";
+}));
+document.getElementById("all").addEventListener("click",()=>{
+ title.textContent="Para ti, mi amor ❤️";
+ tag.textContent="una carta de Luisito para Vivi";
+ message.textContent="Mi cielo, quiero que sepas lo mucho que te amo y lo agradecido que estoy de poder compartir mi vida contigo. Gracias por llegar a mis dias, por hacerme sonreir, por escucharme, por apoyarme y por estar ahi para mi. Valoro muchisimo cada palabra, cada detalle, cada rato que compartimos y hasta las cosas mas pequeñas que quizas parecen simples, pero que para mi significan un monton. Me hace feliz saber que te tengo y me emociona pensar en todo lo que nos espera, en lo que vamos a aprender, en los momentos que vamos a vivir y en todos esos abrazos que todavia tenemos pendientes. No se exactamente que nos traiga el futuro, pero si se que quiero seguir construyendo cosas bonitas contigo, paso a paso y de la mano. Gracias por ser tu, por quererme y por apoyarme. Te amo mucho, mi cariño, mi preshiosa. Feliz navidad, Vivi. Con todo mi amor, Luisito ❤️";
+});
+const snow=document.getElementById("snow");
+for(let i=0;i<35;i++){const f=document.createElement("i");f.style.left=Math.random()*100+"%";f.style.animationDuration=(7+Math.random()*10)+"s";f.style.animationDelay=(-Math.random()*15)+"s";f.style.opacity=.25+Math.random()*.6;f.style.transform=`scale(${.5+Math.random()})`;snow.appendChild(f)}
+</script>
+</body>
+</html>
